@@ -3,7 +3,7 @@ run-name: Build, Push   and Deploy to KD
 on: [push]
 env:
   IMAGE_NAME: "${{ secrets.DOCKER_USER }}/nginx-k3d"
-  jobs:
+jobs:
     build-push-image:
       runs-on: self-hosted
       steps:
@@ -21,7 +21,7 @@ env:
         - name: PushImage
           run: docker push $IMAGE_NAME
 
-  deploy-k3d:
+deploy-k3d:
     needs: build-push-image
     runs-on: self-hosted
     steps:
