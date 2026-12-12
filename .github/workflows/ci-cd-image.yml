@@ -4,7 +4,7 @@ on: [push]
 env:
   IMAGE_NAME: "${{ secrets.DOCKER_USER }}/nginx-k3d"
 jobs:
-    build-push-image:
+  build-push-image:
       runs-on: self-hosted
       steps:
         - name: Check out repository code
