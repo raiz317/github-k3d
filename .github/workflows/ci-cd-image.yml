@@ -21,7 +21,7 @@ jobs:
         - name: PushImage
           run: docker push $IMAGE_NAME
 
-deploy-k3d:
+  deploy-k3d:
     needs: build-push-image
     runs-on: self-hosted
     steps:
